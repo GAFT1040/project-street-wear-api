@@ -1,6 +1,5 @@
 package com.academiadedesenvolvedores.project_street_wear.usuario;
 
-import com.academiadedesenvolvedores.project_street_wear.categoria.Categoria;
 import com.academiadedesenvolvedores.project_street_wear.usuario.dto.UsuarioCreateDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
@@ -24,12 +23,12 @@ public class UsuarioController {
         return new ResponseEntity<>(usuario, HttpStatus.CREATED);
     }
 
-    @GetMapping("/{email}")
-    @Operation(summary = "Busca um usuário por email.")
-    public ResponseEntity<Usuario> findByEmail(@PathVariable String email){
-        Usuario usuario = this.service.findByEmail(email);
-        return new ResponseEntity<>(usuario, HttpStatus.OK);
-    }
+    // @GetMapping("/{email}")
+    // @Operation(summary = "Busca um usuário por email.")
+    // public ResponseEntity<Usuario> findByEmail(@PathVariable String email){
+    //     Usuario usuario = this.service.findByEmail(email);
+    //     return new ResponseEntity<>(usuario, HttpStatus.OK);
+    // }
 
     @GetMapping("/{id}")
     @Operation(summary = "Busca um usuário por id.")

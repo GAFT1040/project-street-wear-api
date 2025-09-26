@@ -72,7 +72,7 @@ public class MercadoPagoService {
         switch (payment.getStatus()){
             case "approved":
                 pedido.setStatus(PedidoStatus.PAGO);
-                pedido.getId().toString();
+                pedido.setPagamentId(payment.getId().toString());
                 break;
             case "prending":
                 pedido.setStatus(PedidoStatus.AGUARDANDO);

@@ -71,7 +71,7 @@ public class PedidoItemService {
                             .categoryId(produto.getCategoria().getId().toString())
                             .quantity(dto.getQuantidade())
                             .currencyId("BRL")
-                            .unitPrice(valorTotal)
+                            .unitPrice(dto.getValor_unitario())
                             .build();
             itemsMercadoPago.add(itemRequest);
         }

@@ -1,6 +1,7 @@
 package com.academiadedesenvolvedores.project_street_wear.auth;
 
 import com.academiadedesenvolvedores.project_street_wear.auth.dto.LoginDTO;
+import com.academiadedesenvolvedores.project_street_wear.auth.dto.LoginResponseDto;
 import com.academiadedesenvolvedores.project_street_wear.enums.Role;
 import com.academiadedesenvolvedores.project_street_wear.excetions.NotFoundException;
 import com.academiadedesenvolvedores.project_street_wear.excetions.UnauthorizedException;
@@ -25,10 +26,14 @@ public class AuthService {
         return this.service.create(dto);
     }
 
-    public String login(LoginDTO dto) throws UnauthorizedException {
+    public LoginResponseDto login(LoginDTO dto) throws UnauthorizedException {
         Usuario usuario = this.service.findByEmail(dto.getEmail());
         Boolean match = this.service.comparePassword(dto.getPassword(), usuario);
         if (!match) throw new UnauthorizedException("Informações incorretas!");
-        return jwtUtil.gerar(usuario.getId(), usuario.getRole());
+        String token = jwtUtil.gerar(usuario.getId(), usuario.getRole());
+        LoginResponseDto responseDto = new LoginResponseDto();
+        responseDto.setAccessToken(token);
+        responseDto.setUser(usuario);
+        return responseDto;
     }
 }

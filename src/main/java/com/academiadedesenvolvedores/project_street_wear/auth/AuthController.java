@@ -1,6 +1,7 @@
 package com.academiadedesenvolvedores.project_street_wear.auth;
 
 import com.academiadedesenvolvedores.project_street_wear.auth.dto.LoginDTO;
+import com.academiadedesenvolvedores.project_street_wear.auth.dto.LoginResponseDto;
 import com.academiadedesenvolvedores.project_street_wear.usuario.Usuario;
 import com.academiadedesenvolvedores.project_street_wear.usuario.dto.UsuarioCreateDTO;
 import jakarta.validation.Valid;
@@ -27,9 +28,9 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> logi(@Valid @RequestBody LoginDTO dto) {
-        String temp = this.service.login(dto);
-        return new ResponseEntity<>(temp, HttpStatus.OK);
+    public ResponseEntity<LoginResponseDto> logi(@Valid @RequestBody LoginDTO dto) {
+        LoginResponseDto responmse = this.service.login(dto);
+        return new ResponseEntity<>(responmse, HttpStatus.OK);
     }
 
 }
